@@ -30,7 +30,7 @@ jobs:
       - name: Build
         working-directory: qonline-web-ts
         env:
-          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          VITE_API_URL: https://web-project-api.onrender.com/api
         run: npm run build
       - name: Add SPA fallback
         run: cp qonline-web-ts/dist/index.html qonline-web-ts/dist/404.html

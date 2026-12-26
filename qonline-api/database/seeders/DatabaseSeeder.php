@@ -12,6 +12,10 @@ class DatabaseSeeder extends Seeder {
     }
 
     public function run(): void {
+        if (Hospital::exists()) {
+            return;
+        }
+
         // All institutions and people are made up.
         $places = [
             ['Baščaršija Health Centre', 'Stari Grad', 'public'], ['Vijećnica Polyclinic', 'Stari Grad', 'private'],
