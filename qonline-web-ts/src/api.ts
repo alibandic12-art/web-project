@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 
 export async function api<T = unknown>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const token = localStorage.getItem('token');
-  const res = await fetch('/api/' + path, {
+  const apiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '/api';
+  const res = await fetch(apiUrl + '/' + path, {
     method,
     headers: { Accept: 'application/json', 'Content-Type': 'application/json',
       ...(token ? { Authorization: 'Bearer ' + token } : {}) },
